@@ -39,8 +39,8 @@ class DiscordService {
           DiscordPresence(
               details: track.title,
               state: isPlaying ? "Playing・$artistStr" : "Paused・$artistStr",
-              largeImageKey: "bloomeetunes_logo",
-              largeImageText: "BloomeeTunes",
+              largeImageKey: "beatwavepc_logo",
+              largeImageText: "BeatWavePC",
               startTimeStamp: _startTimeStamp),
         );
       } catch (e) {

@@ -169,7 +169,7 @@
 
 	<div class="content-wrapper" bind:this={contentWrapper}>
 		<section id="section-0" class="content-section {active === 0 ? 'active' : ''}" aria-hidden={active !== 0}>
-			<h1 class="home-title">BloomeeTunes</h1>
+			<h1 class="home-title">BeatWavePC</h1>
 			<p class="home-subtitle">Multi-source and open music app for free.</p>
 			<div class="support-message" role="region" aria-label="Support Bloomee">
 <span class="lead">Keep bloomee alive!</span>

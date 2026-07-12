@@ -126,7 +126,7 @@ class About extends StatelessWidget {
                       spacing: 6,
                       children: [
                         Text(
-                          'BloomeeTunes',
+                          'BeatWavePC',
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
@@ -210,10 +210,10 @@ class About extends StatelessWidget {
                   // Maintainer opens GitHub account
                   _InfoPill(
                       icon: Icons.shield_outlined,
-                      text: 'Maintainer',
+                      text: 'Developer',
                       tooltip: l10n.aboutFollowGitHub,
                       onTap: () {
-                        launchUrl(Uri.parse('https://github.com/HemantKArya'),
+                        launchUrl(Uri.parse('https://github.com/beatlabs790'),
                             mode: LaunchMode.externalApplication);
                       }),
                   // Short label 'Email' opens mail composer
@@ -223,7 +223,7 @@ class About extends StatelessWidget {
                       tooltip: l10n.aboutSendInquiry,
                       onTap: () {
                         launchUrl(
-                          Uri.parse('https://x.com/iamhemantindia'),
+                          Uri.parse('instagram.com/_beat_labs'),
                           mode: LaunchMode.externalApplication,
                         );
                       }),
@@ -234,7 +234,7 @@ class About extends StatelessWidget {
                       tooltip: l10n.aboutCreativeHighlights,
                       onTap: () {
                         launchUrl(
-                            Uri.parse('https://linkedin.com/in/iamhemantindia'),
+                            Uri.parse('www.linkedin.com/in/akshansh-sinha-a294a641a'),
                             mode: LaunchMode.externalApplication);
                       }),
                 ],
@@ -280,7 +280,7 @@ class About extends StatelessWidget {
               borderRadius: BorderRadius.circular(32.0),
               onTap: () {
                 launchUrl(
-                  Uri.parse("https://hemantkarya.github.io/BloomeeTunes/"),
+                  Uri.parse("https://beatwavepc.vercel.app/"),
                   mode: LaunchMode.externalApplication,
                 );
               },
@@ -337,7 +337,7 @@ class About extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               onTap: () {
                 launchUrl(
-                    Uri.parse("https://hemantkarya.github.io/BloomeeTunes/"),
+                    Uri.parse("https://beatwavepc.vercel.app/"),
                     mode: LaunchMode.externalApplication);
               },
               child: Row(

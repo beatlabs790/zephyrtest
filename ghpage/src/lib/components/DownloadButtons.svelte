@@ -5,7 +5,7 @@
 		{ platform: 'linux', icon: 'fa-brands fa-linux', name: 'Linux',}
 	];
 
-	const githubReleaseLink = "https://github.com/HemantKArya/BloomeeTunes/releases";
+	const githubReleaseLink = "https://github.com/HemantKArya/BeatWavePC/releases";
 	const sourceforgeLink = "https://bloomee.sourceforge.io/";
 
 	function openSourceForge() {
