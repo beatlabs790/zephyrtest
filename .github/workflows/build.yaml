@@ -25,5 +25,5 @@ jobs:
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: BloomeeTunes-Windows-EXE
+        name: BeatWave-Windows-EXE
         path: build/windows/x64/runner/Release/
