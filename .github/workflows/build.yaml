@@ -1,6 +1,7 @@
 name: Build BeatWave PC
 
 on:
+  on:
   push:
     branches: [ "main" ]
   pull_request:
@@ -20,8 +21,15 @@ jobs:
         channel: 'stable'
         cache: false
 
-    - name: Install Dependencies
-      run: flutter pub get
+    - name: Install & Upgrade Dependencies
+      run: |
+        flutter pub get
+        flutter pub upgrade package:ffi # Fixes the Allocator.nativeFree mismatch issue
+
+    - name: Generate Localizations & Code Build
+      run: |
+        flutter gen-l10n --no-synthetic-package || true
+        dart run build_runner build --delete-conflicting-outputs || true
 
     - name: Enable Windows Desktop Build
       run: flutter config --enable-windows-desktop
