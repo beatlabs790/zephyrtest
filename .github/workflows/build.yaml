@@ -1,29 +1,15 @@
-name: Build Windows EXE
+- name: Build Application
+      run: |
+        # Your specific build commands here (e.g., flutter build windows --release)
 
-on:
-  push:
-    branches: [ main, master ] # Triggers on both 'main' or 'master' pushes
-
-jobs:
-  build:
-    runs-on: windows-latest
-
-    steps:
-    - uses: actions/checkout@v4
-
-    - name: Set up Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        channel: 'stable'
-
-    - name: Install dependencies
-      run: flutter pub get
-
-    - name: Build Windows
-      run: flutter build windows --release
+    - name: Rename Executable
+      shell: pwsh
+      run: |
+        # Example for navigating to a build output and renaming it
+        Rename-Item -Path "path/to/output/your_app.exe" -NewName "BeatWave PC.exe"
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: BeatWave-Windows-EXE
-        path: build/windows/x64/runner/Release/
+        name: BeatWave-PC-Windows
+        path: path/to/output/BeatWave PC.exe
