@@ -1,15 +1,60 @@
-- name: Build Application
-      run: |
-        # Your specific build commands here (e.g., flutter build windows --release)
+name: Build BeatWave PC
 
-    - name: Rename Executable
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Clone Repository
+      uses: actions/checkout@v4
+
+    - name: Set up Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        channel: 'stable'
+        cache: true
+        # Leaving flutter-version blank fetches the latest stable version,
+        # ensuring the Dart SDK is >= 3.10.0 to fix the file_picker error.
+
+    - name: Install Dependencies
+      run: flutter pub get
+
+    # Optional: Uncomment if you want testing/linting to block broken builds
+    # - name: Run Flutter Analyze
+    #   run: flutter analyze
+
+    - name: Enable Windows Desktop Build
+      run: flutter config --enable-windows-desktop
+
+    - name: Build Windows Release Executable
+      run: flutter build windows --release
+
+    - name: Prepare and Rename Executable
       shell: pwsh
       run: |
-        # Example for navigating to a build output and renaming it
-        Rename-Item -Path "path/to/output/your_app.exe" -NewName "BeatWave PC.exe"
+        # Change to the build output directory
+        cd build\windows\x64\runner\Release
+        
+        # Find the compiled .exe file dynamically and rename it
+        $exeFile = Get-ChildItem -Filter *.exe | Select-Object -First 1
+        if ($exeFile) {
+            Rename-Item -Path $exeFile.FullName -NewName "BeatWave PC.exe"
+            Write-Output "Successfully renamed application to BeatWave PC.exe"
+        } else {
+            Write-Error "No executable found in output directory!"
+            exit 1
+        }
 
-    - name: Upload Artifact
+    - name: Upload Unsigned Windows Artifact
       uses: actions/upload-artifact@v4
       with:
         name: BeatWave-PC-Windows
-        path: path/to/output/BeatWave PC.exe
+        path: |
+          build/windows/x64/runner/Release/BeatWave PC.exe
+          build/windows/x64/runner/Release/*.dll
