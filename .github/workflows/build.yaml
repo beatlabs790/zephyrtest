@@ -17,17 +17,12 @@ jobs:
     - name: Set up Flutter
       uses: subosito/flutter-action@v2
       with:
+        flutter-version: '3.40.0'
         channel: 'stable'
-        cache: true
-        # Leaving flutter-version blank fetches the latest stable version,
-        # ensuring the Dart SDK is >= 3.10.0 to fix the file_picker error.
+        cache: false
 
     - name: Install Dependencies
       run: flutter pub get
-
-    # Optional: Uncomment if you want testing/linting to block broken builds
-    # - name: Run Flutter Analyze
-    #   run: flutter analyze
 
     - name: Enable Windows Desktop Build
       run: flutter config --enable-windows-desktop
@@ -38,16 +33,13 @@ jobs:
     - name: Prepare and Rename Executable
       shell: pwsh
       run: |
-        # Change to the build output directory
         cd build\windows\x64\runner\Release
-        
-        # Find the compiled .exe file dynamically and rename it
         $exeFile = Get-ChildItem -Filter *.exe | Select-Object -First 1
         if ($exeFile) {
             Rename-Item -Path $exeFile.FullName -NewName "BeatWave PC.exe"
             Write-Output "Successfully renamed application to BeatWave PC.exe"
         } else {
-            Write-Error "No executable found in output directory!"
+            Write-Error "No executable found!"
             exit 1
         }
 
