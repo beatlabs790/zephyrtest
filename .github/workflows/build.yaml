@@ -2,19 +2,20 @@ name: Build Android APK
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [ main, master ]
   pull_request:
-    branches:
-      - main
-      - master
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   build:
     name: Build Unsigned APK
     runs-on: ubuntu-latest
+    
+    # ⬇️ Replace 'YOUR_SUBFOLDER_NAME' with the actual folder name (e.g., BloomeeTunes or app)
+    defaults:
+      run:
+        working-directory: ./YOUR_SUBFOLDER_NAME
 
     steps:
       - name: Checkout Repository
@@ -32,18 +33,16 @@ jobs:
       - name: Build APK with Gradle
         run: |
           if [ -f "./gradlew" ]; then
-            echo "Found Gradle Wrapper, executing ./gradlew..."
             chmod +x gradlew
             ./gradlew assembleRelease -PfirebaseCrashlytics.mappingFileUploadEnabled=false --no-daemon
           else
-            echo "Gradle Wrapper missing, falling back to system Gradle..."
             gradle assembleRelease -PfirebaseCrashlytics.mappingFileUploadEnabled=false --no-daemon
           fi
 
       - name: Locate and Collect APKs
         run: |
-          mkdir -p output
-          find . -type f -name "*.apk" -exec cp {} output/ \;
+          mkdir -p ../output
+          find . -type f -name "*.apk" -exec cp {} ../output/ \;
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
