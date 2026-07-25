@@ -1,52 +1,58 @@
-name: Build Android APK
+name: Build BeatWave PC v1 (Windows)
 
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
   pull_request:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 jobs:
-  build:
-    name: Build Unsigned APK
-    runs-on: ubuntu-latest
-    
-    # ⬇️ Replace 'YOUR_SUBFOLDER_NAME' with the actual folder name (e.g., BloomeeTunes or app)
-    defaults:
-      run:
-        working-directory: ./YOUR_SUBFOLDER_NAME
+  build-windows:
+    name: Build Windows Desktop Executable
+    runs-on: windows-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up Java (Required for Flutter dependencies)
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
           distribution: 'temurin'
+          java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
 
-      - name: Build APK with Gradle
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Enable Windows Desktop Support
+        run: flutter config --enable-windows-desktop
+
+      - name: Get Dependencies
+        run: flutter pub get
+
+      - name: Build Windows Executable
+        run: flutter build windows --release
+
+      - name: Compress Build Files
         run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x gradlew
-            ./gradlew assembleRelease -PfirebaseCrashlytics.mappingFileUploadEnabled=false --no-daemon
-          else
-            gradle assembleRelease -PfirebaseCrashlytics.mappingFileUploadEnabled=false --no-daemon
-          fi
+          powershell Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "BeatWave-PC-v1-Windows.zip"
 
-      - name: Locate and Collect APKs
-        run: |
-          mkdir -p ../output
-          find . -type f -name "*.apk" -exec cp {} ../output/ \;
-
-      - name: Upload Build Artifacts
+      - name: Upload Windows Zip Build
         uses: actions/upload-artifact@v4
         with:
-          name: App-Release-APKs
-          path: output/*.apk
+          name: BeatWave-PC-v1-Windows
+          path: BeatWave-PC-v1-Windows.zip
           retention-days: 7
