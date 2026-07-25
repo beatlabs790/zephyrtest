@@ -1,15 +1,24 @@
-name: Build Desktop / Android App
+name: Build Android APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: windows-latest
+    name: Build Unsigned APK
+    runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -17,5 +26,28 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Build with Gradle
-        run: .\gradlew assembleRelease
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build APK with Gradle
+        run: |
+          if [ -f "./gradlew" ]; then
+            echo "Found Gradle Wrapper, executing ./gradlew..."
+            chmod +x gradlew
+            ./gradlew assembleRelease -PfirebaseCrashlytics.mappingFileUploadEnabled=false --no-daemon
+          else
+            echo "Gradle Wrapper missing, falling back to system Gradle..."
+            gradle assembleRelease -PfirebaseCrashlytics.mappingFileUploadEnabled=false --no-daemon
+          fi
+
+      - name: Locate and Collect APKs
+        run: |
+          mkdir -p output
+          find . -type f -name "*.apk" -exec cp {} output/ \;
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: App-Release-APKs
+          path: output/*.apk
+          retention-days: 7
